@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathema AI Tutor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="page active">
+        <div class="landing-container">
+            <div class="hero-section">
+                <div class="logo">
+                    <svg width="60" height="60" viewBox="0 0 60 60" fill="none">
+                        <circle cx="30" cy="30" r="28" fill="#6366f1" opacity="0.1"/>
+                        <path d="M20 30 L27 23 L35 35 L42 25" stroke="#6366f1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="30" cy="30" r="25" stroke="#6366f1" stroke-width="2" fill="none"/>
+                    </svg>
+                    <h1>Mathema AI Tutor</h1>
+                </div>
+                <p class="tagline">Персональний репетитор з математики для кожної дитини</p>
+                <p class="description">Навчайся у своєму темпі з підтримкою штучного інтелекту. Батьки можуть відстежувати прогрес та додавати власні матеріали.</p>
+            </div>
+
+            <div class="role-selection">
+                <div class="role-card" onclick="selectRole('student')">
+                    <div class="role-icon">📚</div>
+                    <h3>Я — учень</h3>
+                    <p>Почни навчання з AI-тьютором</p>
+                    <button class="btn-primary">Розпочати</button>
+                </div>
+
+                <div class="role-card" onclick="selectRole('parent')">
+                    <div class="role-icon">👨‍👩‍👧‍👦</div>
+                    <h3>Я — батько/мати</h3>
+                    <p>Керуй навчанням своєї дитини</p>
+                    <button class="btn-secondary">Увійти</button>
+                </div>
+            </div>
+
+            <div class="login-link">
+                <a href="#" onclick="showPage('login-page')">Вже маєте акаунт? Увійти</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Page -->
+    <div id="login-page" class="page">
+        <div class="login-container">
+            <div class="login-box">
+                <h2>Вхід до Mathema</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" placeholder="your@email.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Пароль</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn-primary btn-full">Увійти</button>
+                </form>
+                <div class="login-footer">
+                    <a href="#" onclick="showPage('landing-page')">← Повернутися назад</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Dashboard -->
+    <div id="student-page" class="page">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-small">
+                    <svg width="40" height="40" viewBox="0 0 60 60" fill="none">
+                        <circle cx="30" cy="30" r="20" fill="#6366f1"/>
+                        <path d="M20 30 L27 23 L35 35 L42 25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>Mathema</h3>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar">👨‍🎓</div>
+                <div class="user-info">
+                    <div class="user-name">Олексій</div>
+                    <div class="user-grade">7 клас</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showStudentSection('chat')">
+                    <span class="nav-icon">💬</span>
+                    <span>Чат з тьютором</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showStudentSection('learning')">
+                    <span class="nav-icon">📖</span>
+                    <span>План навчання</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showStudentSection('practice')">
+                    <span class="nav-icon">✏️</span>
+                    <span>Тренування</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showStudentSection('progress')">
+                    <span class="nav-icon">📊</span>
+                    <span>Мій прогрес</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" onclick="showPage('landing-page')">← Вийти</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Chat Section -->
+            <div id="chat-section" class="content-section active">
+                <div class="section-header">
+                    <h2>Чат з AI-тьютором</h2>
+                    <button class="btn-outline" onclick="startInitialTest()">📝 Початковий тест</button>
+                </div>
+
+                <div class="chat-container">
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message ai-message">
+                            <div class="message-avatar">🤖</div>
+                            <div class="message-content">
+                                <p>Привіт, Олексію! Я твій AI-тьютор з математики. Чим можу допомогти сьогодні?</p>
+                                <div class="quick-actions">
+                                    <button class="quick-btn" onclick="addQuickMessage('homework')">📝 Домашнє завдання</button>
+                                    <button class="quick-btn" onclick="addQuickMessage('practice')">💪 Хочу тренуватися</button>
+                                    <button class="quick-btn" onclick="addQuickMessage('explain')">❓ Поясни тему</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chat-input-area">
+                        <div class="input-toolbar">
+                            <button class="tool-btn" onclick="uploadPhoto()" title="Додати фото задачі">
+                                📷 Фото
+                            </button>
+                            <button class="tool-btn" onclick="drawMath()" title="Намалювати">
+                                ✏️ Малювати
+                            </button>
+                        </div>
+                        <div class="input-wrapper">
+                            <input type="text" id="chat-input" placeholder="Напиши своє питання або задачу..." onkeypress="handleChatEnter(event)">
+                            <button class="send-btn" onclick="sendMessage()">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Plan Section -->
+            <div id="learning-section" class="content-section">
+                <div class="section-header">
+                    <h2>Мій план навчання</h2>
+                    <button class="btn-outline" onclick="addMaterials()">➕ Додати матеріали</button>
+                </div>
+
+                <div class="learning-overview">
+                    <div class="stat-card">
+                        <div class="stat-value">67%</div>
+                        <div class="stat-label">Завершено</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">12</div>
+                        <div class="stat-label">Тем вивчено</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label">Наступних уроків</div>
+                    </div>
+                </div>
+
+                <div class="learning-modules">
+                    <div class="module-card completed">
+                        <div class="module-status">✅</div>
+                        <div class="module-content">
+                            <h4>Лінійні рівняння</h4>
+                            <p>Розв'язування рівнянь з однією змінною</p>
+                            <div class="module-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 100%"></div>
+                                </div>
+                                <span>5/5 завдань</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="module-card in-progress">
+                        <div class="module-status">🔄</div>
+                        <div class="module-content">
+                            <h4>Квадратні рівняння</h4>
+                            <p>Формули та методи розв'язування</p>
+                            <div class="module-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%"></div>
+                                </div>
+                                <span>3/5 завдань</span>
+                            </div>
+                            <button class="btn-small" onclick="continueModule()">Продовжити</button>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <div class="module-status">🔒</div>
+                        <div class="module-content">
+                            <h4>Нерівності</h4>
+                            <p>Розв'язування та графіки нерівностей</p>
+                            <div class="module-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span>0/6 завдань</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="module-card">
+                        <div class="module-status">🔒</div>
+                        <div class="module-content">
+                            <h4>Функції та графіки</h4>
+                            <p>Побудова та аналіз функцій</p>
+                            <div class="module-progress">
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 0%"></div>
+                                </div>
+                                <span>0/8 завдань</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Practice Section -->
+            <div id="practice-section" class="content-section">
+                <div class="section-header">
+                    <h2>Тренувальні вправи</h2>
+                </div>
+
+                <div class="practice-categories">
+                    <div class="category-card" onclick="startPractice('algebra')">
+                        <div class="category-icon">🔢</div>
+                        <h3>Алгебра</h3>
+                        <p>45 задач доступно</p>
+                        <button class="btn-primary">Почати</button>
+                    </div>
+
+                    <div class="category-card" onclick="startPractice('geometry')">
+                        <div class="category-icon">📐</div>
+                        <h3>Геометрія</h3>
+                        <p>32 задачі доступно</p>
+                        <button class="btn-primary">Почати</button>
+                    </div>
+
+                    <div class="category-card" onclick="startPractice('word-problems')">
+                        <div class="category-icon">📝</div>
+                        <h3>Текстові задачі</h3>
+                        <p>28 задач доступно</p>
+                        <button class="btn-primary">Почати</button>
+                    </div>
+                </div>
+
+                <div class="recent-practice">
+                    <h3>Останні спроби</h3>
+                    <div class="practice-history">
+                        <div class="history-item">
+                            <div class="history-info">
+                                <strong>Лінійні рівняння</strong>
+                                <span>8/10 правильних</span>
+                            </div>
+                            <div class="history-score success">80%</div>
+                        </div>
+                        <div class="history-item">
+                            <div class="history-info">
+                                <strong>Дроби та відсотки</strong>
+                                <span>6/10 правильних</span>
+                            </div>
+                            <div class="history-score">60%</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div id="progress-section" class="content-section">
+                <div class="section-header">
+                    <h2>Мій прогрес</h2>
+                </div>
+
+                <div class="progress-overview">
+                    <div class="progress-card">
+                        <h3>Загальна статистика</h3>
+                        <div class="stat-grid">
+                            <div class="stat-item">
+                                <div class="stat-number">156</div>
+                                <div class="stat-text">Задач розв'язано</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">24</div>
+                                <div class="stat-text">Години навчання</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">12</div>
+                                <div class="stat-text">Тем вивчено</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-number">75%</div>
+                                <div class="stat-text">Точність відповідей</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="achievements">
+                        <h3>Досягнення 🏆</h3>
+                        <div class="badges">
+                            <div class="badge earned">
+                                <div class="badge-icon">⭐</div>
+                                <div class="badge-name">Перші кроки</div>
+                            </div>
+                            <div class="badge earned">
+                                <div class="badge-icon">🔥</div>
+                                <div class="badge-name">7 днів поспіль</div>
+                            </div>
+                            <div class="badge earned">
+                                <div class="badge-icon">🎯</div>
+                                <div class="badge-name">100 задач</div>
+                            </div>
+                            <div class="badge locked">
+                                <div class="badge-icon">💎</div>
+                                <div class="badge-name">Майстер алгебри</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Parent Dashboard -->
+    <div id="parent-page" class="page">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-small">
+                    <svg width="40" height="40" viewBox="0 0 60 60" fill="none">
+                        <circle cx="30" cy="30" r="20" fill="#6366f1"/>
+                        <path d="M20 30 L27 23 L35 35 L42 25" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <h3>Mathema</h3>
+            </div>
+
+            <div class="user-profile">
+                <div class="avatar">👨‍💼</div>
+                <div class="user-info">
+                    <div class="user-name">Батьківський акаунт</div>
+                    <div class="user-grade">Марина П.</div>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showParentSection('overview')">
+                    <span class="nav-icon">📊</span>
+                    <span>Огляд</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showParentSection('materials')">
+                    <span class="nav-icon">📚</span>
+                    <span>Матеріали</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showParentSection('reports')">
+                    <span class="nav-icon">📈</span>
+                    <span>Звіти</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showParentSection('settings')">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Налаштування</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <a href="#" onclick="showPage('landing-page')">← Вийти</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Parent Overview Section -->
+            <div id="overview-section" class="content-section active">
+                <div class="section-header">
+                    <h2>Успіхи вашої дитини</h2>
+                    <div class="child-selector">
+                        <select class="select-child">
+                            <option>Олексій (7 клас)</option>
+                            <option>Софія (5 клас)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="alert-box info">
+                    <strong>🎉 Нове досягнення!</strong> Олексій виконав 7 днів підряд завдань
+                </div>
+
+                <div class="parent-stats">
+                    <div class="stat-card-large">
+                        <div class="stat-icon">📚</div>
+                        <div class="stat-details">
+                            <div class="stat-value">67%</div>
+                            <div class="stat-label">Виконано програми</div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 67%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card-large">
+                        <div class="stat-icon">⏱️</div>
+                        <div class="stat-details">
+                            <div class="stat-value">3.5 год</div>
+                            <div class="stat-label">Цього тижня</div>
+                            <div class="small-text">↑ на 20% більше</div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card-large">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-details">
+                            <div class="stat-value">75%</div>
+                            <div class="stat-label">Точність відповідей</div>
+                            <div class="small-text success">Відмінний результат!</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recent-activity">
+                    <h3>Остання активність</h3>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">✅</div>
+                            <div class="activity-content">
+                                <strong>Завершено модуль</strong>
+                                <p>Лінійні рівняння – 100% виконання</p>
+                                <span class="activity-time">2 години тому</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">💬</div>
+                            <div class="activity-content">
+                                <strong>Запит допомоги</strong>
+                                <p>Квадратні рівняння – AI-тьютор надав пояснення</p>
+                                <span class="activity-time">Вчора, 18:30</span>
+                            </div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">🏆</div>
+                            <div class="activity-content">
+                                <strong>Досягнення отримано</strong>
+                                <p>7 днів поспіль навчання</p>
+                                <span class="activity-time">Вчора, 12:00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="recommendations">
+                    <h3>Рекомендації</h3>
+                    <div class="recommendation-card">
+                        <div class="rec-icon">💡</div>
+                        <div class="rec-content">
+                            <strong>Посилити практику</strong>
+                            <p>Олексій добре засвоїв теорію квадратних рівнянь, але варто більше попрактикуватися у розв'язуванні задач.</p>
+                            <button class="btn-small" onclick="addPracticeTask()">Додати завдання</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Materials Section -->
+            <div id="materials-section" class="content-section">
+                <div class="section-header">
+                    <h2>Навчальні матеріали</h2>
+                    <button class="btn-primary" onclick="uploadMaterial()">➕ Додати матеріал</button>
+                </div>
+
+                <div class="materials-grid">
+                    <div class="material-card">
+                        <div class="material-preview">📄</div>
+                        <div class="material-info">
+                            <h4>Домашнє завдання №12</h4>
+                            <p>Квадратні рівняння</p>
+                            <span class="material-date">Додано 2 дні тому</span>
+                        </div>
+                        <div class="material-status">
+                            <span class="badge-status completed">Виконано</span>
+                        </div>
+                    </div>
+
+                    <div class="material-card">
+                        <div class="material-preview">📷</div>
+                        <div class="material-info">
+                            <h4>Конспект з підручника</h4>
+                            <p>Теорема Піфагора</p>
+                            <span class="material-date">Додано тиждень тому</span>
+                        </div>
+                        <div class="material-status">
+                            <span class="badge-status pending">В процесі</span>
+                        </div>
+                    </div>
+
+                    <div class="material-card">
+                        <div class="material-preview">📝</div>
+                        <div class="material-info">
+                            <h4>Додаткові вправи</h4>
+                            <p>Текстові задачі</p>
+                            <span class="material-date">Додано 2 тижні тому</span>
+                        </div>
+                        <div class="material-status">
+                            <span class="badge-status completed">Виконано</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="upload-zone" onclick="uploadMaterial()">
+                    <div class="upload-icon">☁️</div>
+                    <h3>Перетягніть файли сюди</h3>
+                    <p>або натисніть, щоб вибрати файли</p>
+                    <p class="upload-hint">Підтримуються: PDF, JPG, PNG, DOCX</p>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reports-section" class="content-section">
+                <div class="section-header">
+                    <h2>Детальні звіти</h2>
+                    <select class="select-period">
+                        <option>Цей тиждень</option>
+                        <option>Цей місяць</option>
+                        <option>За весь час</option>
+                    </select>
+                </div>
+
+                <div class="report-summary">
+                    <div class="summary-card">
+                        <h4>Активність по днях</h4>
+                        <div class="chart-placeholder">
+                            <div class="bar" style="height: 60%"></div>
+                            <div class="bar" style="height: 80%"></div>
+                            <div class="bar" style="height: 45%"></div>
+                            <div class="bar" style="height: 90%"></div>
+                            <div class="bar" style="height: 70%"></div>
+                            <div class="bar" style="height: 55%"></div>
+                            <div class="bar" style="height: 75%"></div>
+                        </div>
+                        <div class="chart-labels">
+                            <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span>
+                        </div>
+                    </div>
+
+                    <div class="summary-card">
+                        <h4>Успішність по темах</h4>
+                        <div class="topic-stats">
+                            <div class="topic-stat">
+                                <span>Алгебра</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill success" style="width: 85%"></div>
+                                </div>
+                                <span>85%</span>
+                            </div>
+                            <div class="topic-stat">
+                                <span>Геометрія</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 70%"></div>
+                                </div>
+                                <span>70%</span>
+                            </div>
+                            <div class="topic-stat">
+                                <span>Текстові задачі</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill warning" style="width: 60%"></div>
+                                </div>
+                                <span>60%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detailed-report">
+                    <h3>Сильні та слабкі сторони</h3>
+                    <div class="strengths-weaknesses">
+                        <div class="sw-card strength">
+                            <h4>✅ Сильні сторони</h4>
+                            <ul>
+                                <li>Швидко розв'язує лінійні рівняння</li>
+                                <li>Добре запам'ятовує формули</li>
+                                <li>Систематично виконує завдання</li>
+                            </ul>
+                        </div>
+                        <div class="sw-card weakness">
+                            <h4>⚠️ Потребує уваги</h4>
+                            <ul>
+                                <li>Складнощі з текстовими задачами</li>
+                                <li>Помилки в обчисленнях з дробами</li>
+                                <li>Потрібно більше практики з геометрією</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings-section" class="content-section">
+                <div class="section-header">
+                    <h2>Налаштування навчання</h2>
+                </div>
+
+                <div class="settings-group">
+                    <h3>План навчання</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <strong>Інтенсивність навчання</strong>
+                            <p>Скільки часу на день витрачати на навчання</p>
+                        </div>
+                        <select class="setting-select">
+                            <option>30 хвилин на день</option>
+                            <option selected>1 година на день</option>
+                            <option>2 години на день</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <strong>Рівень складності</strong>
+                            <p>Підлаштувати завдання під рівень дитини</p>
+                        </div>
+                        <select class="setting-select">
+                            <option>Базовий</option>
+                            <option selected>Середній</option>
+                            <option>Просунутий</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Сповіщення</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <strong>Email-звіти</strong>
+                            <p>Отримувати щотижневі звіти на email</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <strong>Сповіщення про досягнення</strong>
+                            <p>Повідомляти про нові досягнення дитини</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <strong>Нагадування про завдання</strong>
+                            <p>Відправляти нагадування про невиконані завдання</p>
+                        </div>
+                        <label class="toggle">
+                            <input type="checkbox">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-actions">
+                    <button class="btn-primary">Зберегти зміни</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
